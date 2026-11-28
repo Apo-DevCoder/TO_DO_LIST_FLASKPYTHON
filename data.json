@@ -23,5 +23,10 @@
         "creator": "Julien",
         "task": "surtest",
         "categorie": "autres"
+    },
+    {
+        "creator": "Julien",
+        "task": "bananes",
+        "categorie": "courses"
     }
 ]

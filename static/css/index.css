@@ -1,0 +1,293 @@
+/* index.css — thème Neumorphisme clair assorti à login.css */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+:root {
+    --bg-color: #e0e5ec;
+    --text-dark: #4a4a4a;
+    --text-light: #898989;
+    --shadow-light: rgba(255, 255, 255, 0.8);
+    --shadow-dark: rgba(160, 164, 170, 0.6);
+    --orange-color: #ff7f50;
+    --success-color: #65a982;
+    --danger-color: #d96b6b;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    padding: 50px 24px;
+    background: var(--bg-color);
+    color: var(--text-dark);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    animation: fadeIn 0.8s ease-out;
+}
+
+body > h3 {
+    margin: 10px 0 12px;
+    font-size: clamp(1.6rem, 4vw, 2.2rem);
+    font-weight: 700;
+    text-align: center;
+    color: var(--text-dark);
+}
+
+body > p {
+    margin-bottom: 32px;
+    color: var(--text-light);
+    text-align: center;
+    font-size: 1rem;
+}
+
+/* Zone d'ajout d'une tâche */
+.task {
+    width: 100%;
+    max-width: 850px;
+    margin-bottom: 38px;
+    padding: 25px;
+    border-radius: 25px;
+    background: var(--bg-color);
+    box-shadow: 9px 9px 16px var(--shadow-dark),
+                -9px -9px 16px var(--shadow-light);
+}
+
+.entry {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.entry input,
+.entry select {
+    min-width: 0;
+    padding: 14px 18px;
+    border: 0;
+    outline: 0;
+    border-radius: 15px;
+    background: transparent;
+    color: var(--text-dark);
+    font-size: 0.95rem;
+    box-shadow: inset 3px 3px 7px var(--shadow-dark),
+                inset -3px -3px 7px var(--shadow-light);
+    transition: box-shadow 0.3s ease;
+}
+
+.entry input {
+    flex: 1;
+}
+
+.entry select {
+    cursor: pointer;
+}
+
+.entry input::placeholder {
+    color: var(--text-light);
+}
+
+.entry input:focus,
+.entry select:focus {
+    box-shadow: 3px 3px 7px var(--shadow-dark),
+                -3px -3px 7px var(--shadow-light);
+}
+
+.entry button {
+    flex-shrink: 0;
+    padding: 14px 24px;
+    border: 0;
+    border-radius: 15px;
+    background: var(--orange-color);
+    color: #fff;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 5px 5px 10px var(--shadow-dark),
+                -5px -5px 10px var(--shadow-light);
+    transition: transform 0.2s ease, box-shadow 0.3s ease;
+}
+
+.entry button:hover {
+    transform: translateY(-2px);
+    box-shadow: 6px 6px 12px var(--shadow-dark),
+                -6px -6px 12px var(--shadow-light);
+}
+
+.entry button:active {
+    transform: translateY(1px);
+    background: #e06d43;
+    box-shadow: inset 3px 3px 7px var(--shadow-dark),
+                inset -3px -3px 7px var(--shadow-light);
+}
+
+/* Colonnes de tâches */
+.task_list {
+    width: 100%;
+    max-width: 1200px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.house_tasks,
+.to_buy_tasks,
+.other_tasks {
+    min-width: 0;
+    padding: 24px;
+    border-radius: 22px;
+    background: var(--bg-color);
+    box-shadow: 9px 9px 16px var(--shadow-dark),
+                -9px -9px 16px var(--shadow-light);
+}
+
+.task_list h3 {
+    margin-bottom: 22px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid rgba(160, 164, 170, 0.25);
+    color: var(--text-dark);
+    font-size: 1.15rem;
+    font-weight: 600;
+}
+
+.element {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+    padding: 14px;
+    border-radius: 15px;
+    background: var(--bg-color);
+    box-shadow: inset 3px 3px 7px var(--shadow-dark),
+                inset -3px -3px 7px var(--shadow-light);
+}
+
+.element:last-child {
+    margin-bottom: 0;
+}
+
+.element p {
+    flex: 1 1 100%;
+    color: var(--text-light);
+    font-size: 0.85rem;
+    overflow-wrap: anywhere;
+}
+
+.element p strong {
+    color: var(--text-dark);
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+.element button {
+    padding: 8px 14px;
+    border: 0;
+    border-radius: 10px;
+    background: var(--success-color);
+    color: #fff;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 3px 3px 7px var(--shadow-dark),
+                -3px -3px 7px var(--shadow-light);
+    transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.element button:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.05);
+}
+
+.element a {
+    padding: 8px 12px;
+    border-radius: 10px;
+    color: var(--danger-color);
+    font-size: 0.82rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.2s ease;
+}
+
+.element a:hover {
+    background: rgba(217, 107, 107, 0.12);
+}
+
+.task_list > div > p {
+    color: var(--text-light);
+    font-size: 0.9rem;
+}
+
+/* Tablettes */
+@media (max-width: 900px) {
+    .task_list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .other_tasks {
+        grid-column: 1 / -1;
+    }
+}
+
+/* Mobiles */
+@media (max-width: 600px) {
+    body {
+        padding: 30px 16px;
+    }
+
+    body > p {
+        margin-bottom: 26px;
+    }
+
+    .task {
+        padding: 20px;
+        margin-bottom: 28px;
+        border-radius: 20px;
+    }
+
+    .entry {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+    }
+
+    .entry input,
+    .entry select,
+    .entry button {
+        width: 100%;
+        padding: 13px 15px;
+        border-radius: 12px;
+        font-size: 0.92rem;
+    }
+
+    .task_list {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .other_tasks {
+        grid-column: auto;
+    }
+
+    .house_tasks,
+    .to_buy_tasks,
+    .other_tasks {
+        padding: 20px;
+        border-radius: 18px;
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
