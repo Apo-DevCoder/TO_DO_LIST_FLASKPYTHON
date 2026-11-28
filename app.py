@@ -1,11 +1,8 @@
-import json
+import json, uuid
 from flask import Flask, render_template, request, redirect, url_for, session
 
 app = Flask(__name__)
 app.secret_key = 'your_secret_key'
-
-with open('data.json', 'r', encoding='utf-8') as file:
-    task_list = json.load(file)
 
 
 @app.route('/', methods=['GET', 'POST'])
@@ -48,16 +45,60 @@ def login():
 @app.route('/add_task', methods=['POST'])
 def add_task():
 
+    if 'user' not in session:
+        return redirect(url_for('login'))
+
+    num_id = str(uuid.uuid4())
     task = request.form['task']
     categorie = request.form['categorie']
     creator = session['user']
 
-    item = {'creator': creator, 'task': task, 'categorie': categorie}
+    with open('data.json', 'r', encoding='utf-8') as file:
+        tasks = json.load(file)
+        task_list = tasks
+
+    item = {'num_id': num_id, 'creator': creator, 'task': task, 'categorie': categorie, 'done': False}
     task_list.append(item)
 
     with open('data.json', 'w', encoding='utf-8' ) as file:
         json.dump(task_list, file, ensure_ascii=False, indent=4)
    
+    return redirect(url_for('index'))
+
+
+@app.route('/toggle_task/<task_id>')
+def toggle_task(task_id):
+    if 'user' not in session:
+        return redirect(url_for('login'))
+
+    with open('data.json', 'r', encoding='utf-8') as file:
+        tasks = json.load(file)
+
+    for task in tasks:
+        if task.get('num_id') == task_id:
+            task['done'] = not task.get('done', False)
+            break
+
+    with open('data.json', 'w', encoding='utf-8') as file:
+        json.dump(tasks, file, ensure_ascii=False, indent=4)
+
+    return redirect(url_for('index'))
+
+
+@app.route('/delete_task/<task_id>')
+def delete_task(task_id):
+
+    if 'user' not in session:
+        return redirect(url_for('login'))
+
+    with open('data.json', 'r', encoding='utf-8') as file:
+        tasks = json.load(file)
+
+    tasks = [task for task in tasks if task.get('num_id') != task_id]
+
+    with open('data.json', 'w', encoding='utf-8') as file:
+        json.dump(tasks, file, ensure_ascii=False, indent=4)
+
     return redirect(url_for('index'))
 
 

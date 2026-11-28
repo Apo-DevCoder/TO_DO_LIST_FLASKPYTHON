@@ -184,6 +184,11 @@ body > p {
     font-weight: 600;
 }
 
+.done {
+    text-decoration: line-through;
+    opacity: 0.4;
+}
+
 .element button {
     padding: 8px 14px;
     border: 0;
@@ -201,6 +206,20 @@ body > p {
 .element button:hover {
     transform: translateY(-2px);
     filter: brightness(1.05);
+}
+
+.element a.ckeck {
+    background: var(--success-color);
+    color: #fff;
+    box-shadow: 3px 3px 7px var(--shadow-dark),
+                -3px -3px 7px var(--shadow-light);
+    transition: transform 0.2s ease, filter 0.2s ease, background 0.2s ease;
+}
+
+.element a.ckeck:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.05);
+    background: var(--success-color);
 }
 
 .element a {

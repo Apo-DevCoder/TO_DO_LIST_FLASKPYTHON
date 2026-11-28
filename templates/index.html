@@ -28,9 +28,9 @@
             {% if house_tasks %}
                 {% for task in house_tasks %}
                     <div class="element">
-                        <p><strong>{{ task.task }}</strong> crée par {{ task.creator }}</p>
-                        <button class="ckeck" id="check">Fait</button>
-                        <a href="">Effacer</a>
+                        <p class="{% if task.done %}done{% endif %}"><strong>{{ task.task }}</strong> crée par {{ task.creator }}</p>
+                        <a href="{{ url_for('toggle_task', task_id=task.num_id) }}" class="ckeck">{% if task.done %}Annuler{% else %}Fait{% endif %}</a>
+                        <a href="{{ url_for('delete_task', task_id=task.num_id) }}" onclick="return confirm('Supprimer cette tâche ?')">Effacer</a>
                     </div>
                 {% endfor %}
             {% else %}
@@ -42,9 +42,9 @@
             {% if to_buy_tasks %}
                 {% for task in to_buy_tasks %}
                     <div class="element">
-                        <p><strong>{{ task.task }}</strong> crée par {{ task.creator }}</p>
-                        <button class="ckeck" id="check">Fait</button>
-                        <a href="">Effacer</a>
+                        <p class="{% if task.done %}done{% endif %}"><strong>{{ task.task }}</strong> crée par {{ task.creator }}</p>
+                        <a href="{{ url_for('toggle_task', task_id=task.num_id) }}" class="ckeck">{% if task.done %}Annuler{% else %}Fait{% endif %}</a>
+                        <a href="{{ url_for('delete_task', task_id=task.num_id) }}" onclick="return confirm('Supprimer cette tâche ?')">Effacer</a>
                     </div>
                 {% endfor %}
             {% else %}
@@ -56,9 +56,9 @@
             {% if other_tasks %}
                 {% for task in other_tasks %}
                     <div class="element">
-                        <p><strong>{{ task.task }}</strong> crée par {{ task.creator }}</p>
-                        <button class="ckeck" id="check">Fait</button>
-                        <a href="">Effacer</a>
+                        <p class="{% if task.done %}done{% endif %}"><strong>{{ task.task }}</strong> crée par {{ task.creator }}</p>
+                        <a href="{{ url_for('toggle_task', task_id=task.num_id) }}" class="ckeck">{% if task.done %}Annuler{% else %}Fait{% endif %}</a>
+                        <a href="{{ url_for('delete_task', task_id=task.num_id) }}" onclick="return confirm('Supprimer cette tâche ?')">Effacer</a>
                     </div>
                 {% endfor %}
             {% else %}
