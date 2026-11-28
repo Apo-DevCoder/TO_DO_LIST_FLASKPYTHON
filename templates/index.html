@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Family To-Do List</title>
+</head>
+<body>
+    <h3>Family TO DO App</h3>
+    <p>Bienvenue, {{ user }} !</p>
+
+    <div class="task">
+        <form action="/add_task" method="POST" class="entry">
+            <input type="text" name="task" placeholder="Entrez une tache" required>
+            <select name="categorie" id="categorie">
+                <option value="maison">Maison</option>
+                <option value="courses">Courses</option>
+                <option value="autres">Autres</option>
+            </select>
+            <button type="submit">Ajouter</button>
+        </form>
+    </div>
+
+    <div class="task_list">
+        <div class="house_tasks">
+            <h3>Maison</h3>
+            {% if house_tasks %}
+                {% for task in house_tasks %}
+                    <div class="element">
+                        <p><strong>{{ task.task }}</strong> crée par {{ task.creator }}</p>
+                        <button class="ckeck" id="check">Fait</button>
+                        <a href="">Effacer</a>
+                    </div>
+                {% endfor %}
+            {% else %}
+                <p>Aucune tâche pour la maison.</p>
+            {% endif %}
+        </div>
+        <div class="to_buy_tasks">
+            <h3>Courses</h3>
+            {% if to_buy_tasks %}
+                {% for task in to_buy_tasks %}
+                    <div class="element">
+                        <p><strong>{{ task.task }}</strong> crée par {{ task.creator }}</p>
+                        <button class="ckeck" id="check">Fait</button>
+                        <a href="">Effacer</a>
+                    </div>
+                {% endfor %}
+            {% else %}
+                <p>Aucune course a faire.</p>
+            {% endif %}
+        </div>
+        <div class="other_tasks">
+            <h3>Autres</h3>
+            {% if other_tasks %}
+                {% for task in other_tasks %}
+                    <div class="element">
+                        <p><strong>{{ task.task }}</strong> crée par {{ task.creator }}</p>
+                        <button class="ckeck" id="check">Fait</button>
+                        <a href="">Effacer</a>
+                    </div>
+                {% endfor %}
+            {% else %}
+                <p>Aucune autre tâche.</p>
+            {% endif %}
+        </div>
+    </div>
+
+</body>
+</html>
