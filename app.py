@@ -102,6 +102,24 @@ def delete_task(task_id):
     return redirect(url_for('index'))
 
 
+@app.route('/delete_all/<task_cat>')
+def delete_all(task_cat):
+
+    if 'user' not in session:
+        return redirect(url_for('login'))
+
+    with open('data.json', 'r', encoding='utf-8') as file:
+        tasks = json.load(file)
+
+    tasks = [task for task in tasks if task.get('categorie') != task_cat]
+
+    with open('data.json', 'w', encoding='utf-8') as file:
+        json.dump(tasks, file, ensure_ascii=False, indent=4)
+
+    return redirect(url_for('index'))
+
+
+
 if __name__ == '__main__':
     app.run(debug=True, host="0.0.0.0")
 
