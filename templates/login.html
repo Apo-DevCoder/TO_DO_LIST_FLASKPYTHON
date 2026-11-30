@@ -7,10 +7,20 @@
     <title>Family To-Do List</title>
 </head>
 <body>
+    {% if success %}
+       <div class="success" id="success">{{ success }}</div>
+    {% endif %}
+    {% if error %}
+       <div class="error" id="error">{{ error }}</div>
+    {% endif %}
     <div class="login">
+        <h2>Se connecter</h2>
         <form action="/login" method="POST">
+            <input type="text" name="family" placeholder="Votre Famille" required>
             <input type="text" name="username" placeholder="Votre prénom" required>
+            <input type="password" name="password" placeholder="Mot de passe" required>
             <button type="submit">Se connecter</button>
+            <p>Pas encore inscrit ? <a href="{{ url_for('register') }}">Enregistrez Vous.</a></p>
         </form>
     </div>
 </body>
