@@ -22,7 +22,8 @@ def index():
         to_buy_tasks = []
         other_tasks = []
 
-        with open('./json/data.json', 'r', encoding='utf-8') as file:
+    try:
+        with open(f'./json/{session["family"]}.json', 'r', encoding='utf-8') as file:
             task_list = json.load(file)
 
             for task in task_list:
@@ -34,7 +35,9 @@ def index():
                     other_tasks.append(task)
 
         return render_template('index.html', family=family, user=user, house_tasks=house_tasks, to_buy_tasks=to_buy_tasks, other_tasks=other_tasks)
-
+    except:
+        return redirect(url_for('login'))
+    
 
 @app.route('/login', methods=['GET', 'POST'])
 def login():
@@ -50,19 +53,15 @@ def login():
             users = json.load(file)
             users_list = users
 
-        print(users_list[family]['password'])
+        user_entry = next((user for user in users_list if user['family'] == family), None)
 
-        if family not in users_list:
+        if user_entry is None or user_entry['password'] != password:
             return render_template('login.html', error='nom de famille ou mot de passe incorrect.')
-
-        elif family in users_list and users_list[family]['password'] == password:
-            print("wrong password")
+        else:
             session['family'] = family
             session['user'] = username
-            return redirect(url_for('index'))
 
-        else:
-            return render_template('login.html', error='nom de famille ou mot de passe incorrect.')
+            return redirect(url_for('index'))
         
     else:
         success = request.args.get('success')
@@ -81,7 +80,7 @@ def register():
             users = json.load(file)
             users_list = users
 
-            if family in users_list:
+            if any(user['family'] == family for user in users_list):
                 return render_template('register.html', error='Ce nom de famille est déjà utilisé.')
             else:
                 if password == confirm_password:
