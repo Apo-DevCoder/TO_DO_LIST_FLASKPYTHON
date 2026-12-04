@@ -44,6 +44,34 @@ body > p {
     font-size: 1rem;
 }
 
+/* --- Message de succès --- */
+.success {
+    margin-bottom: 24px;
+    color: var(--success-color);
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-align: center;
+}
+
+/* --- Lien notification --- */
+.notification {
+    display: block;
+    margin-bottom: 24px;
+    color: var(--orange-color);
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+}
+
+.notification:hover {
+    text-decoration: underline;
+}
+
+.notification.hidden {
+    display: none;
+}
+
 .task {
     width: 100%;
     max-width: 850px;
@@ -348,6 +376,11 @@ body > p {
     .other_tasks {
         padding: 20px;
         border-radius: 18px;
+    }
+
+    .success,
+    .notification {
+        font-size: 0.9rem;
     }
 
     .disconnect {

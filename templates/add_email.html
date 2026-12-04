@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../static/css/add_email.css">
+    <title>Family To-Do List</title>
+</head>
+<body>
+    {% if error %}
+        <div class="error">{{ error }}</div>
+    {% endif %}
+
+    <div class="container">
+        <h1>Notifications</h1>
+        <p>Les notifications sont envoyées par e-mail par periode de 10 minutes.</p>
+        <p>Si aucune tâche n'est ajoutée à la TODO List , aucun e-mail ne sera envoyé.</p>
+
+        <form action="" method="POST" class="email">
+            <input type="email" name="email" placeholder="Entrez votre adresse e-mail" required>
+            <button type="submit">Envoyer</button>
+        </form>
+
+        <a href="{{ url_for('index') }}" class="back">Retour à la liste</a>
+    </div>
+
+</body>
+</html>

@@ -15,6 +15,7 @@ def index():
     if 'family' not in session:
         return redirect(url_for('login'))
     else :
+
         family = session['family']
         user = session['user']
 
@@ -34,7 +35,11 @@ def index():
                 else:
                     other_tasks.append(task)
 
-        return render_template('index.html', family=family, user=user, house_tasks=house_tasks, to_buy_tasks=to_buy_tasks, other_tasks=other_tasks)
+        if 'success' in request.args:
+            success = request.args.get('success')
+            return render_template('index.html', family=family, user=user, house_tasks=house_tasks, to_buy_tasks=to_buy_tasks, other_tasks=other_tasks, success=success)
+        else:
+            return render_template('index.html', family=family, user=user, house_tasks=house_tasks, to_buy_tasks=to_buy_tasks, other_tasks=other_tasks)
     except:
         return redirect(url_for('login'))
     
@@ -94,12 +99,47 @@ def register():
                     with open(f'./json/{family}.json', 'w', encoding='utf-8') as file:
                         json.dump([], file, ensure_ascii=False, indent=4)
 
+                    with open(f'./json/{family}_email.json', 'w', encoding='utf-8') as file:
+                                json.dump([], file, ensure_ascii=False, indent=4)
+
                     redirect_url = url_for('login', success='Enregistrement réussi.')
                     return redirect(redirect_url)
                 else:
                     return render_template('register.html', error='Les mots de passe ne correspondent pas.')
     else:
         return render_template('register.html')
+
+
+@app.route('/add_email', methods=['GET', 'POST'])
+def add_email():
+    if 'family' not in session:
+        return redirect(url_for('login'))
+
+    if 'error' in request.args:
+        error = request.args.get('error')
+        return render_template('add_email.html', error=error)
+
+    if request.method == 'POST':
+        email = request.form['email']
+ 
+        with open(f'./json/{session["family"]}_email.json', 'r', encoding='utf-8') as file:
+            emails_list = json.load(file)
+
+            if email not in emails_list:
+                emails_list.append(email)
+
+                with open(f'./json/{session["family"]}_email.json', 'w', encoding='utf-8') as file:
+                    json.dump(emails_list, file, ensure_ascii=False, indent=4)
+
+                    success = 'Adresse email ajoutée avec succès.'
+                    return redirect(url_for('index', success=success))
+
+            else:
+                error = 'Cette adresse email est déjà utilisée. Veuillez en choisir une autre.'
+                return redirect(url_for('add_email', error=error))
+
+    else:
+        return render_template('add_email.html')
 
 
 @app.route('/add_task', methods=['POST'])

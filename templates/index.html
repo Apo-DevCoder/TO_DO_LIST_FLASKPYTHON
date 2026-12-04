@@ -10,6 +10,12 @@
     <h3>Famille {{ family }} TO DO List</h3>
     <p>Bienvenue, {{ user }} !</p>
 
+    {% if success %}
+       <p class="success">{{ success }}</p>
+    {% else %}
+        <a href="{{ url_for('add_email') }}" class="notification">Je souhaite recevoir des notifications</a>
+    {% endif %}
+
     <div class="task">
         <form action="/add_task" method="POST" class="entry">
             <input type="text" name="task" placeholder="Entrez une tache" required>
