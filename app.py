@@ -1,9 +1,11 @@
 import json, uuid, os
 from flask import Flask, render_template, request, redirect, url_for, session
+from notifier import mark_modified, start_worker
 from dotenv import load_dotenv
 from tools import *
 
 load_dotenv()
+start_worker()
 
 app = Flask(__name__)
 app.secret_key = os.getenv('SKEY')
@@ -51,8 +53,6 @@ def login():
         family = request.form['family'].upper()
         username = request.form['username']
         password = hash_password(request.form['password'])
-        print(password)
-
 
         with open('./json/users.json', 'r', encoding='utf-8') as file:
             users = json.load(file)
@@ -162,6 +162,8 @@ def add_task():
 
     with open(f'./json/{session["family"]}.json', 'w', encoding='utf-8' ) as file:
         json.dump(task_list, file, ensure_ascii=False, indent=4)
+
+    mark_modified(session['family'])
    
     return redirect(url_for('index'))
 
