@@ -1,14 +1,15 @@
 import json, uuid, os
 from flask import Flask, render_template, request, redirect, url_for, session
-from notifier import mark_modified, start_worker
+from werkzeug.middleware.proxy_fix import ProxyFix
+from notifier import mark_modified
 from dotenv import load_dotenv
 from tools import *
 
 load_dotenv()
-start_worker()
 
 app = Flask(__name__)
 app.secret_key = os.getenv('SKEY')
+app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1, x_proto=1, x_host=1)
 
 
 @app.route('/', methods=['GET', 'POST'])

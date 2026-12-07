@@ -79,23 +79,13 @@ def _send(family):
     print(f"[notifier] Mail envoyé pour {family} → {recipients}")
 
 
-def _worker():
-    while True:
-        time.sleep(INTERVAL)
-        try:
-            for fname in os.listdir(PENDING_DIR):
-                if fname.endswith('.json'):
-                    family = fname[:-5]
-                    try:
-                        _send(family)
-                        _clear_pending(family)
-                    except Exception as e:
-                        print(f"[notifier] Erreur envoi {family}: {e}")
-        except Exception as e:
-            print(f"[notifier] Erreur worker: {e}")
-
-
-def start_worker():
-    """À appeler une seule fois au démarrage de l'app."""
-    t = threading.Thread(target=_worker, daemon=True)
-    t.start()
+def run_once():
+    """Parcourt les pending UNE fois, envoie les mails, se termine. Pour cron."""
+    for fname in os.listdir(PENDING_DIR):
+        if fname.endswith('.json'):
+            family = fname[:-5]
+            try:
+                _send(family)
+                _clear_pending(family)
+            except Exception as e:
+                print(f"[notifier] Erreur {family}: {e}")
